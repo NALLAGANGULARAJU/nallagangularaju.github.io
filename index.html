@@ -5,267 +5,355 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raju Nallagangula | Full-Stack Software Engineer</title>
 <meta name="description" content="Raju Nallagangula, a full-stack software engineer building scalable web applications with the MERN stack, TypeScript and SQL.">
+<meta name="theme-color" content="#2b3bff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#080d1c; --bg2:#0f1a36; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.12);
-    --text:#f1f5f9; --muted:#94a3b8; --teal:#2dd4bf; --blue:#3b82f6;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;
-    background-image:radial-gradient(600px 400px at 90% 0%,rgba(45,212,191,.16),transparent 70%),radial-gradient(700px 500px at 30% 100%,rgba(59,130,246,.12),transparent 70%);
-    background-attachment:fixed}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(8,13,28,.75);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-  .logo{font-weight:800;letter-spacing:.02em}
-  .logo span{color:var(--teal)}
-  nav ul{display:flex;gap:22px;list-style:none;font-size:.92rem;color:var(--muted)}
-  nav ul a:hover{color:var(--teal)}
-  header.hero{padding:96px 0 72px}
-  .eyebrow{color:var(--teal);font-weight:600;letter-spacing:.18em;font-size:.8rem;text-transform:uppercase}
-  .bar{width:56px;height:4px;border-radius:2px;background:var(--teal);margin:16px 0}
-  h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;font-weight:800;max-width:14em}
-  .hero p.lead{color:var(--muted);max-width:40em;margin-top:20px;font-size:1.08rem}
-  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-  .btn{padding:11px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line)}
-  .btn.primary{background:var(--teal);color:#04201c;border-color:var(--teal)}
-  .btn:hover{transform:translateY(-1px)}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-  .chip{padding:7px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.88rem;background:rgba(255,255,255,.06)}
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  h2{font-size:1.7rem;margin-bottom:28px}
-  h2::after{content:"";display:block;width:40px;height:3px;background:var(--teal);margin-top:10px;border-radius:2px}
-  .about p{color:#cbd5e1;max-width:46em;margin-bottom:14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-  .card h3{font-size:1.02rem;margin-bottom:10px;color:var(--teal)}
-  .card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-  .card li{font-size:.85rem;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07)}
-  .timeline{border-left:2px solid var(--line);padding-left:26px;display:grid;gap:30px}
-  .job{position:relative}
-  .job::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.2)}
-  .job h3{font-size:1.1rem}
-  .job .meta{color:var(--muted);font-size:.9rem;margin:2px 0 10px}
-  .job ul{padding-left:18px;color:#cbd5e1}
-  .job li{margin-bottom:6px}
-  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-  .card p{color:#cbd5e1;font-size:.95rem}
-  .card .sub{color:var(--muted);font-size:.85rem;margin-top:4px}
-  .card a.link{display:inline-block;margin-top:12px;color:var(--teal);font-weight:600;font-size:.92rem}
-  .contact{text-align:center}
-  .contact h2::after{margin-left:auto;margin-right:auto}
-  .contact p{color:var(--muted);margin-bottom:24px}
-  .contact .btns{justify-content:center}
-  footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
-  @media(max-width:640px){nav .wrap{gap:14px}.logo{font-size:.95rem;white-space:nowrap}nav ul{gap:10px;font-size:.76rem}header.hero{padding:64px 0 48px}}
+:root{
+  --blue:#2b3bff; --ink:#0a0f3c; --paper:#eceff8; --mist:#c9d0f5; --sun:#ffd400;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:1.05rem;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 
-  /* ===== hype layer ===== */
-  #bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
-  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-  .aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 18s ease-in-out infinite}
-  .aurora i:nth-child(1){width:520px;height:520px;background:#14b8a6;top:-120px;right:-80px}
-  .aurora i:nth-child(2){width:600px;height:600px;background:#2563eb;bottom:-200px;left:-150px;animation-delay:-6s}
-  .aurora i:nth-child(3){width:380px;height:380px;background:#8b5cf6;top:40%;left:45%;opacity:.28;animation-delay:-11s}
-  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.12)}66%{transform:translate(-50px,50px) scale(.92)}}
-  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-    background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
-  #glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;left:0;top:0;
-    background:radial-gradient(circle,rgba(45,212,191,.16),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
-  .hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
-  .grad{background:linear-gradient(90deg,#2dd4bf,#60a5fa,#a78bfa,#2dd4bf);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-  @keyframes shine{to{background-position:300% 0}}
-  .typed{color:var(--teal);font-weight:600;font-size:1.15rem;margin-top:14px;min-height:1.7em}
-  .typed::after{content:"|";margin-left:2px;animation:blink 1s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .photo{justify-self:center;position:relative;width:min(300px,70vw);aspect-ratio:1}
-  .photo::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#2dd4bf,#3b82f6,#a78bfa,#2dd4bf);animation:spin 6s linear infinite}
-  .photo::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.35),transparent 65%);z-index:-1;filter:blur(20px)}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .photo .frame{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--bg2);border:5px solid var(--bg);display:grid;place-items:center}
-  .photo img{width:100%;height:100%;object-fit:cover;display:block}
-  .photo .ini{font-size:4.5rem;font-weight:800}
-  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
-  .stats b{display:block;font-size:1.7rem;color:var(--teal)}
-  .stats span{color:var(--muted);font-size:.85rem}
-  .card,.job{transition:transform .25s,border-color .25s,box-shadow .25s}
-  .card:hover{transform:translateY(-6px);border-color:rgba(45,212,191,.6);box-shadow:0 12px 40px -12px rgba(45,212,191,.35)}
-  .chip{transition:all .2s}.chip:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
-  .btn.primary{box-shadow:0 0 0 0 rgba(45,212,191,.6);animation:pulse 2.4s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 14px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-  .marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:rgba(255,255,255,.02)}
-  .marquee div{display:flex;gap:48px;width:max-content;animation:scroll 28s linear infinite;color:var(--muted);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
-  @keyframes scroll{to{transform:translateX(-50%)}}
-  @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.photo{order:-1}}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* top bar: white text, inverted by the colours underneath so it reads on blue, paper and yellow */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;mix-blend-mode:difference;color:#fff}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.mark{font-family:var(--display);font-weight:900;font-size:1.7rem;letter-spacing:.02em}
+.bar ul{display:flex;gap:clamp(12px,2.4vw,30px);list-style:none;font-size:.95rem;font-weight:500}
+.bar ul a{padding:6px 0;border-bottom:2px solid transparent}
+.bar ul a:hover{border-color:#fff}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;min-height:100svh;padding:108px 0 56px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero .wrap{width:100%}
+.name{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.005em;font-size:clamp(3rem,11vw,12rem)}
+.name span{display:block;overflow:hidden}
+.name span b{display:inline-block;white-space:nowrap;font-weight:inherit;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.name span:nth-child(2) b{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,72px);margin-top:clamp(28px,5vw,56px);align-items:start}
+.hero-copy .role{font-weight:700;font-size:1.25rem;max-width:20em}
+.hero-copy p{margin-top:14px;max-width:34em;color:#dfe3ff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:13px 24px;border:2px solid currentColor;font-weight:700;font-size:1rem;border-radius:999px;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn.sun:hover{background:#fff;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--blue)}
+.me{position:relative;width:clamp(120px,18vw,190px);aspect-ratio:1;margin-top:34px}
+.me::before{content:"";position:absolute;inset:0;background:var(--sun);transform:translate(10px,10px)}
+.me img{position:relative;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);border:3px solid var(--ink)}
+
+/* console: the one memorable thing */
+.console{background:var(--ink);color:#e8ebff;border-radius:18px;box-shadow:12px 12px 0 var(--sun);overflow:hidden;font-family:var(--mono);font-size:.86rem}
+.console .head{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.14);color:#aab2ff}
+.console .head i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+.console .head code{margin-left:6px;font-size:.82rem}
+.eps{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 0}
+.eps button{font:inherit;color:#e8ebff;background:transparent;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.eps button:hover{border-color:var(--sun)}
+.eps button[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun);font-weight:500}
+.console pre{padding:16px;min-height:19.5em;white-space:pre-wrap;word-break:break-word;line-height:1.65}
+.console pre .k{color:#8fa0ff}.console pre .s{color:#ffe66b}.console pre .n{color:#7cf0c4}
+.console .status{display:flex;justify-content:space-between;padding:10px 16px;border-top:1px solid rgba(255,255,255,.14);color:#aab2ff;font-size:.78rem}
+.console .status b{color:#7cf0c4;font-weight:500}
+
+/* sections */
+.sec{padding:clamp(64px,10vw,128px) 0}
+.sec .wrap{display:block}
+.sec .body{margin-left:clamp(0px,25vw,330px)}
+.sec h2{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88;font-size:clamp(3rem,7.5vw,6.4rem);margin-bottom:clamp(28px,5vw,56px)}
+.sec.dark{background:var(--blue);color:#fff}
+.sec.ink{background:var(--ink);color:#fff}
+
+.about p{font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.4;font-weight:500;max-width:30em}
+.about p+p{margin-top:1em;color:#3a4172;font-weight:400;font-size:1.15rem;line-height:1.6;max-width:36em}
+
+.stack{display:grid}
+.stack div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;padding:22px 0;border-top:2px solid var(--ink);align-items:baseline}
+.stack div:last-child{border-bottom:2px solid var(--ink)}
+.stack dt{font-weight:700}
+.stack dd{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.05;display:flex;flex-wrap:wrap;gap:4px 26px}
+.stack dd span{transition:color .15s,background .15s;padding:0 4px;margin:0 -4px}
+.stack dd span:hover{background:var(--blue);color:#fff}
+
+.proj{display:grid;gap:clamp(40px,6vw,72px)}
+.proj article{border-top:2px solid rgba(255,255,255,.55);padding-top:26px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.proj h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,5vw,4.4rem);line-height:.9;overflow-wrap:anywhere}
+.proj .kind{margin-top:10px;color:var(--mist);font-weight:500}
+.proj p{color:#e6e9ff;max-width:36em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:18px}
+.tags li{border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 13px;font-size:.88rem}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.proj .fine{margin-top:14px;font-size:.88rem;color:var(--mist);max-width:34em}
+
+.jobs{display:grid}
+.job{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px;padding:28px 0;border-top:2px solid var(--ink)}
+.job:last-child{border-bottom:2px solid var(--ink)}
+.job time{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.1;text-transform:uppercase}
+.job h3{font-size:1.35rem}
+.job .meta{color:#3a4172;margin:2px 0 12px}
+.job ul{padding-left:1.1em;max-width:40em}
+.job li{margin-bottom:6px}
+
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(20px,4vw,48px)}
+.edu h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:2.1rem;line-height:1}
+.edu p{margin-top:8px;color:#d7dbff}
+.edu a{display:inline-block;margin-top:12px;border-bottom:2px solid var(--sun);font-weight:700}
+
+.contact{background:var(--sun);color:var(--ink);padding:clamp(72px,11vw,140px) 0 clamp(40px,6vw,64px)}
+.contact h2{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(3.6rem,13vw,11rem)}
+.contact p{margin-top:20px;max-width:32em;font-size:1.2rem;font-weight:500}
+.mail{display:inline-block;margin-top:28px;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,5.2vw,4rem);line-height:1.05;border-bottom:5px solid var(--ink);word-break:break-all}
+.mail:hover{background:var(--ink);color:var(--sun)}
+.contact .links{margin-top:30px}
+.contact .btn:hover{background:var(--ink);color:var(--sun)}
+footer{background:var(--ink);color:#aab2ff;padding:22px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .sec .body{margin-left:0}
+  .proj article{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .bar ul{gap:12px;font-size:.8rem}
+  .stack div,.job{grid-template-columns:1fr;gap:6px}
+  .mark{font-size:1.45rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .name span b{animation:none;transform:none}
+  .btn,.stack dd span{transition:none}
+}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div class="aurora"><i></i><i></i><i></i></div>
-<div id="glow"></div>
-<nav>
+
+<div class="bar">
   <div class="wrap">
-    <a href="#top" class="logo">Raju<span>.</span>N</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <a href="#top" class="mark" aria-label="Raju Nallagangula, top of page">RN</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
+</div>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div>
-      <div class="eyebrow">Full-Stack Software Engineer</div>
-      <div class="bar"></div>
-      <h1>Building <span class="grad">scalable</span> web applications</h1>
-      <div class="typed" id="typed"></div>
-      <p class="lead">Hi, I'm Raju Nallagangula, a software engineer based in Hyderabad, India. I design and build reliable full-stack applications with the MERN stack, TypeScript and SQL.</p>
-      <div class="btns">
-        <a class="btn primary" href="#contact">Get in touch</a>
-        <a class="btn" href="https://www.linkedin.com/in/raju-nallagangula-3ab028269/" target="_blank" rel="noopener">LinkedIn</a>
+    <h1 class="name" aria-label="Raju Nallagangula"><span><b>Raju</b></span><span><b>Nallagangula</b></span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="role">Full-stack software engineer in Hyderabad, India.</p>
+        <p>I build reliable web applications with the MERN stack, TypeScript and SQL: responsive front ends, REST APIs and database design, shipped to production.</p>
+        <div class="cta">
+          <a class="btn sun" href="#contact">Get in touch</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/raju-nallagangula-3ab028269/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="me"><img src="profile.jpg" alt="Raju Nallagangula" onerror="this.closest('.me').remove()"></div>
       </div>
-      <div class="stats">
-        <div><b data-n="3" data-s="+">0</b><span>Years in tech</span></div>
-        <div><b data-n="6" data-s="">0</b><span>Core technologies</span></div>
-        <div><b data-n="1" data-s="">0</b><span>Vskills certification</span></div>
+
+      <div class="console" role="region" aria-label="Ask my API about me">
+        <div class="head"><i></i><i></i><i></i><code id="url">GET /raju</code></div>
+        <div class="eps" id="eps">
+          <button type="button" data-ep="raju" aria-pressed="true">/raju</button>
+          <button type="button" data-ep="skills" aria-pressed="false">/skills</button>
+          <button type="button" data-ep="projects" aria-pressed="false">/projects</button>
+          <button type="button" data-ep="contact" aria-pressed="false">/contact</button>
+        </div>
+        <pre id="out" aria-live="polite"></pre>
+        <div class="status"><span><b>200 OK</b></span><span id="ms"></span></div>
       </div>
     </div>
-    <div class="photo"><div class="frame"><img src="profile.jpg" alt="Raju Nallagangula" onerror="this.remove()"><span class="ini">RN</span></div></div>
   </div>
 </header>
-<div class="marquee"><div><span>MongoDB</span><span>Express.js</span><span>React</span><span>Node.js</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>REST APIs</span><span>MongoDB</span><span>Express.js</span><span>React</span><span>Node.js</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>REST APIs</span></div></div>
 
-<section id="about" class="about">
-  <div class="wrap reveal">
+<section class="sec about" id="about">
+  <div class="wrap">
     <h2>About</h2>
-    <p>I'm a software engineer at CriticalRiver Inc. with experience building enterprise web applications end to end: responsive front ends, REST APIs, and database design across MongoDB and SQL.</p>
-    <p>I care about clean, maintainable code, sensible architecture and shipping features that work well in production. I'm always learning and enjoy picking up new tools and patterns.</p>
+    <div class="body">
+      <p>I'm a software engineer at CriticalRiver Inc. with experience building enterprise web applications end to end: responsive front ends, REST APIs, and database design across MongoDB and SQL.</p>
+      <p>I care about clean, maintainable code, sensible architecture and shipping features that work well in production. I'm always learning and enjoy picking up new tools and patterns.</p>
+    </div>
   </div>
 </section>
 
-<section id="skills">
-  <div class="wrap reveal">
+<section class="sec" id="skills" style="padding-top:0">
+  <div class="wrap">
     <h2>Skills</h2>
-    <div class="grid">
-      <div class="card"><h3>Frontend</h3><ul><li>React</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li></ul></div>
-      <div class="card"><h3>Backend</h3><ul><li>Node.js</li><li>Express.js</li><li>REST APIs</li></ul></div>
-      <div class="card"><h3>Databases</h3><ul><li>MongoDB</li><li>SQL</li></ul></div>
-      <div class="card"><h3>Tools</h3><ul><li>Git</li><li>GitHub</li><li>Postman</li></ul></div>
-    </div>
+    <dl class="stack body">
+      <div><dt>Frontend</dt><dd><span>React</span><span>JavaScript</span><span>TypeScript</span><span>HTML</span><span>CSS</span></dd></div>
+      <div><dt>Backend</dt><dd><span>Node.js</span><span>Express.js</span><span>REST APIs</span></dd></div>
+      <div><dt>Databases</dt><dd><span>MongoDB</span><span>SQL</span></dd></div>
+      <div><dt>Tools</dt><dd><span>Git</span><span>GitHub</span><span>Postman</span></dd></div>
+    </dl>
   </div>
 </section>
 
-<section id="projects">
-  <div class="wrap reveal">
+<section class="sec dark" id="projects">
+  <div class="wrap">
     <h2>Projects</h2>
-    <div class="two">
-      <div class="card">
-        <h3>FamilyFriend</h3>
-        <p class="sub">Personal project · Full-stack web app</p>
-        <p style="margin-top:12px">A digital home for the family: member profiles, a family tree, secure document storage, photo albums, events and reminders, and real-time chat. React and Material UI front end with JWT authentication, backed by a Node.js REST API and Socket.IO.</p>
-        <ul style="margin-top:14px"><li>React</li><li>Material UI</li><li>Node.js</li><li>Socket.IO</li><li>JWT</li><li>REST APIs</li></ul>
-        <a class="link" href="https://family-friend-ui.vercel.app" target="_blank" rel="noopener">Live demo →</a>
-        <a class="link" href="apps/FamilyApp.apk" download style="margin-left:16px">Download Android app →</a>
-        <p class="sub">Android 8.0+ · Also installable as an app from the browser. Install manually (allow "install unknown apps"); Play Protect may show a warning.</p>
-      </div>
-      <div class="card">
-        <h3>Net Scheduler</h3>
-        <p class="sub">Personal project · Android app</p>
-        <p style="margin-top:12px">An Android app that controls each app's internet access by schedule: allow or block apps by time and day, group apps (work, social, games), focus mode, daily limits, Wi-Fi or mobile-data rules, and hiding notifications while an app is blocked. Built with Kotlin and Jetpack Compose, with a local VPN service doing the blocking, so no data leaves the phone.</p>
-        <ul style="margin-top:14px"><li>Kotlin</li><li>Jetpack Compose</li><li>VpnService</li><li>AlarmManager</li><li>Material 3</li></ul>
-        <a class="link" href="apps/NetScheduler.apk" download>Download APK →</a>
-        <p class="sub">Android 8.0+ · v2.0.1 · Install manually (allow "install unknown apps"). Play Protect may show a warning for apps from outside the Play Store.</p>
-      </div>
+    <div class="proj body">
+      <article>
+        <div>
+          <h3>Family&shy;Friend</h3>
+          <p class="kind">Personal project, full-stack web app and Android app</p>
+        </div>
+        <div>
+          <p>A digital home for the family: member profiles, a family tree, secure document storage, photo albums, events and reminders, and real-time chat. React and Material UI front end with JWT authentication, backed by a Node.js REST API and Socket.IO.</p>
+          <ul class="tags"><li>React</li><li>Material UI</li><li>Node.js</li><li>Socket.IO</li><li>JWT</li><li>REST APIs</li></ul>
+          <div class="links">
+            <a class="btn sun" href="https://family-friend-ui.vercel.app" target="_blank" rel="noopener">Open live demo</a>
+            <a class="btn ghost" href="apps/FamilyApp.apk" download>Download Android app</a>
+          </div>
+          <p class="fine">Android 8.0+. Also installable as an app from the browser. Install manually (allow "install unknown apps"); Play Protect may show a warning.</p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <h3>Net Scheduler</h3>
+          <p class="kind">Personal project, Android app</p>
+        </div>
+        <div>
+          <p>An Android app that controls each app's internet access by schedule: allow or block apps by time and day, group apps (work, social, games), focus mode, daily limits, Wi-Fi or mobile-data rules, and hiding notifications while an app is blocked. Built with Kotlin and Jetpack Compose, with a local VPN service doing the blocking, so no data leaves the phone.</p>
+          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>VpnService</li><li>AlarmManager</li><li>Material 3</li></ul>
+          <div class="links"><a class="btn sun" href="apps/NetScheduler.apk" download>Download APK</a></div>
+          <p class="fine">Android 8.0+, v2.0.1. Install manually (allow "install unknown apps"). Play Protect may show a warning for apps from outside the Play Store.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="experience">
-  <div class="wrap reveal">
+<section class="sec" id="experience">
+  <div class="wrap">
     <h2>Experience</h2>
-    <div class="timeline">
+    <div class="jobs body">
       <div class="job">
-        <h3>Software Engineer</h3>
-        <div class="meta">CriticalRiver Inc. · Jul 2024 – Present · Hyderabad, India</div>
-        <ul>
-          <li>Build and maintain full-stack web applications using the MERN stack and TypeScript.</li>
-          <li>Design REST APIs and data models in MongoDB and SQL databases.</li>
-          <li>Collaborate with cross-functional teams to deliver features and fix issues in production.</li>
-        </ul>
+        <time>Jul 2024 to now</time>
+        <div>
+          <h3>Software Engineer</h3>
+          <div class="meta">CriticalRiver Inc., Hyderabad, India</div>
+          <ul>
+            <li>Build and maintain full-stack web applications using the MERN stack and TypeScript.</li>
+            <li>Design REST APIs and data models in MongoDB and SQL databases.</li>
+            <li>Collaborate with cross-functional teams to deliver features and fix issues in production.</li>
+          </ul>
+        </div>
       </div>
       <div class="job">
-        <h3>Trainee Consultant</h3>
-        <div class="meta">CriticalRiver Inc. · Mar 2023 – Jun 2024 · Hyderabad, India</div>
-        <ul>
-          <li>Trained in full-stack development with JavaScript, Node.js, Express.js, React and MongoDB.</li>
-          <li>Contributed to project work under senior engineers and grew into a full-time engineering role.</li>
-        </ul>
+        <time>Mar 2023 to Jun 2024</time>
+        <div>
+          <h3>Trainee Consultant</h3>
+          <div class="meta">CriticalRiver Inc., Hyderabad, India</div>
+          <ul>
+            <li>Trained in full-stack development with JavaScript, Node.js, Express.js, React and MongoDB.</li>
+            <li>Contributed to project work under senior engineers and grew into a full-time engineering role.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="education">
-  <div class="wrap reveal">
-    <h2>Education &amp; Certification</h2>
-    <div class="two">
-      <div class="card">
+<section class="sec ink" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu body">
+      <div>
         <h3>Acharya Nagarjuna University</h3>
         <p>M.Sc, Computer Science</p>
-        <p class="sub">B.Sc, Computer Science</p>
+        <p>B.Sc, Computer Science</p>
       </div>
-      <div class="card">
+      <div>
         <h3>MERN Stack Developer</h3>
-        <p>Vskills Certified · Sep 2025</p>
-        <a class="link" href="https://www.vskills.in/certification/120559-mern-stack-developer-online-certfication-raju-nallagangula" target="_blank" rel="noopener">View credential →</a>
+        <p>Vskills certified, Sep 2025</p>
+        <a href="https://www.vskills.in/certification/120559-mern-stack-developer-online-certfication-raju-nallagangula" target="_blank" rel="noopener">View credential</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap reveal">
-    <h2>Contact</h2>
+<section class="contact" id="contact">
+  <div class="wrap" style="display:block">
+    <h2>Let's talk</h2>
     <p>Open to conversations about software engineering roles and collaborations.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:nallagangulraju123@gmail.com">nallagangulraju123@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/raju-nallagangula-3ab028269/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+    <a class="mail" href="mailto:nallagangulraju123@gmail.com">nallagangulraju123@gmail.com</a>
+    <div class="links"><a class="btn" href="https://www.linkedin.com/in/raju-nallagangula-3ab028269/" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </section>
 
-<footer><div class="wrap">© <span id="y"></span> Raju Nallagangula</div></footer>
+<footer><div class="wrap"><span>&copy; <span id="y"></span> Raju Nallagangula</span><span>Hyderabad, India</span></div></footer>
+
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
-// typing effect
-(function(){var w=["MERN Stack Developer","Node.js & TypeScript Engineer","React Front-End Builder","API & Database Designer"],i=0,j=0,d=false,el=document.getElementById('typed');
-function t(){var x=w[i];el.textContent=x.slice(0,j);if(!d&&j++==x.length){d=true;return setTimeout(t,1400)}if(d&&j--==0){d=false;i=(i+1)%w.length}setTimeout(t,d?35:70)}t()})();
-// reveal on scroll
-var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(function(n){io.observe(n)});
-// count up
-document.querySelectorAll('[data-n]').forEach(function(n){var t=+n.dataset.n,c=0,s=n.dataset.s;var k=setInterval(function(){c++;n.textContent=c+(c==t?s:'');if(c>=t)clearInterval(k)},350)});
-// cursor glow
-var g=document.getElementById('glow');addEventListener('mousemove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
-// particle network
-(function(){var c=document.getElementById('bg'),x=c.getContext('2d'),P=[],m={x:-999,y:-999};
-function r(){c.width=innerWidth;c.height=innerHeight;P=[];var n=Math.min(90,Math.floor(innerWidth*innerHeight/16000));for(var i=0;i<n;i++)P.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})}
-r();addEventListener('resize',r);addEventListener('mousemove',function(e){m.x=e.clientX;m.y=e.clientY});
-function f(){x.clearRect(0,0,c.width,c.height);for(var i=0;i<P.length;i++){var a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>c.width)a.vx*=-1;if(a.y<0||a.y>c.height)a.vy*=-1;
-x.fillStyle='rgba(45,212,191,.7)';x.beginPath();x.arc(a.x,a.y,1.6,0,6.3);x.fill();
-for(var j=i+1;j<P.length;j++){var b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<14000){x.strokeStyle='rgba(96,165,250,'+(.22*(1-d/14000))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
-var mx=a.x-m.x,my=a.y-m.y,md=mx*mx+my*my;if(md<22000){x.strokeStyle='rgba(45,212,191,'+(.5*(1-md/22000))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}}
-requestAnimationFrame(f)}f()})();
+
+// fit the name to the column width, whichever font actually loads
+(function(){var n=document.querySelector('.name');if(!n)return;
+function fit(){n.style.fontSize='100px';var w=n.clientWidth,m=0;n.querySelectorAll('b').forEach(function(b){m=Math.max(m,b.offsetWidth)});
+n.style.fontSize=Math.min(100*w/m,230)+'px'}
+fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+(function(){
+  var D={
+    raju:{name:"Raju Nallagangula",role:"Full-Stack Software Engineer",company:"CriticalRiver Inc.",location:"Hyderabad, India",years_in_tech:3,certifications:1,status:"open to roles and collaborations"},
+    skills:{frontend:["React","JavaScript","TypeScript","HTML","CSS"],backend:["Node.js","Express.js","REST APIs"],databases:["MongoDB","SQL"],tools:["Git","GitHub","Postman"]},
+    projects:[{name:"FamilyFriend",type:"web + Android app",stack:["React","Node.js","Socket.IO"]},{name:"Net Scheduler",type:"Android app",stack:["Kotlin","Jetpack Compose","VpnService"]}],
+    contact:{email:"nallagangulraju123@gmail.com",linkedin:"raju-nallagangula-3ab028269"}
+  };
+  var out=document.getElementById('out'),url=document.getElementById('url'),ms=document.getElementById('ms'),btns=document.querySelectorAll('#eps button');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function paint(v,ind){
+    var p=new Array(ind+1).join('  '),q=new Array(ind+2).join('  ');
+    if(Array.isArray(v)){
+      if(v.every(function(x){return typeof x==='string'}))return '['+v.map(function(x){return '<span class="s">"'+esc(x)+'"</span>'}).join(', ')+']';
+      return '[\n'+v.map(function(x){return q+paint(x,ind+1)}).join(',\n')+'\n'+p+']';
+    }
+    if(v&&typeof v==='object')return '{\n'+Object.keys(v).map(function(k){return q+'<span class="k">"'+k+'"</span>: '+paint(v[k],ind+1)}).join(',\n')+'\n'+p+'}';
+    if(typeof v==='number')return '<span class="n">'+v+'</span>';
+    return '<span class="s">"'+esc(String(v))+'"</span>';
+  }
+  function show(ep){
+    clearInterval(timer);
+    url.textContent='GET /'+ep;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ep===ep)});
+    ms.textContent=(8+Math.floor(Math.random()*20))+' ms';
+    var html=paint(D[ep],0);
+    if(reduce){out.innerHTML=html;return}
+    // reveal the response character by character without breaking the markup
+    var plain=html.replace(/<[^>]+>/g,'').length,i=0;
+    out.innerHTML='';
+    timer=setInterval(function(){
+      i+=6;
+      if(i>=plain){clearInterval(timer);out.innerHTML=html;return}
+      var count=0,res='',inTag=false,j;
+      for(j=0;j<html.length&&count<i;j++){
+        var c=html[j];
+        if(c==='<')inTag=true;
+        res+=c;
+        if(c==='>'&&inTag){inTag=false;continue}
+        if(!inTag){ if(c==='&'){var e=html.indexOf(';',j);res+=html.slice(j+1,e+1);j=e} count++ }
+      }
+      out.innerHTML=res;
+    },16);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.ep)})});
+  show('raju');
+})();
 </script>
 </body>
 </html>
